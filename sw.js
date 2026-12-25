@@ -1,5 +1,5 @@
 'use strict';
-const prefix='wengu-1a-'+self.registration.scope+'-', key=prefix+'39a9ac443361',files=["./","./index.html","./site.webmanifest","./assets/seal.svg","./assets/river.webp","./assets/icon.png","./book.js?v=39a9ac443361","./style.css?v=39a9ac443361","./read.js?v=39a9ac443361"];
+const prefix='wengu-1a-'+self.registration.scope+'-', key=prefix+'full58v1',files=["./","./index.html","./site.webmanifest","./assets/seal.svg","./assets/river.webp","./assets/icon.png","./book.js?v=full58v1","./style.css?v=full58v1","./read.js?v=full58v1"];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(key);
  await cache.addAll(files.map(s=>new Request(s,{cache:'reload'})));
