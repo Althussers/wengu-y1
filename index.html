@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbfaf6">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; object-src 'none'; worker-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'none'">
+<title>温故 · 大一上</title>
+<link rel="icon" href="assets/seal.svg">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css?v=39a9ac443361">
+</head>
+<body>
+<a class="skip" href="#content">跳至正文</a>
+<header>
+ <div class="bar">
+   <a class="brand" href="#g-first" aria-label="温故，回到古代汉语第一节"><img src="assets/seal.svg" width="33" height="33" alt="">温故</a>
+   <nav aria-label="科目"></nav>
+   <div class="tools">
+     <button id="find" aria-label="搜索六科" title="搜索六科（/）"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+     <button id="type" aria-label="阅读设置与进度备份" title="阅读设置与进度备份">Aa</button>
+   </div>
+ </div>
+ <div class="track"><div></div></div>
+</header>
+<main>
+ <aside>
+  <div class="season">大一上　/　期末</div>
+  <h2 id="subject"></h2>
+  <div class="toc" aria-label="本课目录"></div>
+  <div class="side-actions"><button class="outline">本节定位</button><button class="marks">我的标记</button></div>
+ </aside>
+ <div class="reading">
+  <div id="banner"><div class="banner-head"><b></b><button id="scope">题型与重点</button></div><h1 id="content" tabindex="-1"></h1></div>
+  <div class="stick">
+   <button id="chapters"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 4h14M1 8h14M1 12h14"/></svg>目录</button>
+   <button class="outline" aria-label="本节定位"><strong></strong><span>⌄</span></button>
+   <button class="marks">标记</button>
+  </div>
+  <div class="shortcuts"><div class="quick" aria-label="常用段落"></div><button class="fold"></button></div>
+  <div id="lead"></div>
+  <article aria-label="复习正文"></article>
+  <div class="credit"></div>
+  <footer></footer>
+ </div>
+</main>
+<button id="return" hidden>← 回到原处</button>
+<dialog id="panel" aria-labelledby="dialogTitle"><div class="row dialog-title"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="body"></div></dialog>
+<dialog id="lightbox" aria-label="查看原图"><div class="viewer-head"><b></b><div><button data-zoom="out" aria-label="缩小图片">−</button><button data-zoom="fit">适应</button><button data-zoom="in" aria-label="放大图片">＋</button><button data-zoom="close" aria-label="关闭原图">×</button></div></div><div class="pan"><img alt=""></div></dialog>
+<div role="status" aria-live="polite"></div>
+<noscript>请用启用 JavaScript 的浏览器打开这个文件。</noscript>
+<script src="book.js?v=39a9ac443361"></script>
+<script src="read.js?v=39a9ac443361"></script>
+</body></html>
