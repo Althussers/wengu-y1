@@ -14,7 +14,7 @@ for (let c of courses){
   let n=0;
   ch.blocks.forEach((r,i)=>{
    let skip=['head','excerpt','parallel'].includes(r.kind);
-   const text=plain([r.t,r.q,r.body,r.ex,r.extra,r.src,...(r.opt||[]),...(r.table||[]).flat(),...(r.images||[])].filter(Boolean).join('\n'));
+   const text=plain([r.t,r.q,r.body,r.ex,r.extra,r.src,...(r.opt||[]),...[].concat(...(r.table||[])),...(r.images||[])].filter(Boolean).join('\n'));
    registry.set(r.id,{c,ch,r,i,ci,number:skip?null:++n,text});
   });
  });
@@ -476,7 +476,7 @@ function settings(){
  <p class="note">按当前展开状态打印，原图和笔记附录除外。${hasQuiz?'空卷保留题面材料，隐藏已填内容和答案。':''}</p>
  <h3>本机进度</h3><p>${msg} 进度不会跨设备自动同步。</p>
  <div class="tabs io"><button id="export">导出进度</button><button id="import">导入进度</button><input hidden id="load" type="file" accept=".json,application/json"></div><div id="ioResult" role="alert"></div>
- <h3>温故 · 大一上${personal?'个人版':'精读版'}</h3><p>${personal?'六门课共 '+chapters.size+' 节。含 199 道自测题。':'六门课共 '+chapters.size+' 节。独立精读版不含原卷和课堂原图。'} 阅读、查找与作答无需联网。按 / 搜索，按 H 切换本节遮挡。</p>`,'settings');
+ <h3>温故 · 大一上${personal?'个人版':'精读版'}</h3><p>${personal?'六门课共 '+chapters.size+' 节。含 199 道自测题。':'六门课共 '+chapters.size+' 节。独立精读版不含原卷和课堂原图。'} <a style="text-decoration:underline" href="plain.html">分科阅读版</a> · 首次打开请联网，图片会分批缓存。按 / 搜索，按 H 切换本节遮挡。</p>`,'settings');
  function resize(n){
   const p=position(),el=registry.get(p.id);
   const ratio=el?p.offset/sections[el.i].offsetHeight:0;
@@ -644,8 +644,14 @@ document.addEventListener('toggle',e=>{
  if(t.open)state.details[id]=true;else delete state.details[id];
  remember(true);
 },true);
-look();route(location.hash.slice(1),{reload:performance.getEntriesByType('navigation')[0]?.type==='reload'});
+look();route(location.hash.slice(1),{reload:window.performance?.getEntriesByType?.('navigation')?.[0]?.type==='reload'});
 if(!storeOK)say('当前浏览器无法保存，关闭前可从 Aa 导出进度。',4000);
+document.getElementById('start')?.remove();
+document.body.classList.remove('booting');
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
- navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
+ try {
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(reg=>{
+   if(!navigator.connection?.saveData && reg.active) reg.active.postMessage('warm');
+ }).catch(()=>{});
+ }catch{}
 }
